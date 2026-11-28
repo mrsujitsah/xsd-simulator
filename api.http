@@ -1,0 +1,21 @@
+###
+
+# curl --location 'http://127.0.0.1:8080/api/simulations'
+#--header 'Content-Type: application/json'
+#--data '{"schema":"machine","intervalMs":1000,"maxMessages":10}'
+POST http://127.0.0.1:8080/api/simulations
+Content-Type: application/json
+
+{
+  "schema": "machine",
+  "intervalMs": 1000,
+  "maxMessages": 10
+}
+
+###
+
+# curl --location 'http://127.0.0.1:8080/api/schemas/G_CUR/preview'
+GET http://127.0.0.1:8080/api/schemas/G_CUR/preview
+
+###
+
