@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <!-- Illustrative schema for simulation only. NOT an official Rieter format. -->
+  <xs:include schemaLocation="spinning-common.xsd"/>
+  <xs:complexType name="StateSeconds"><xs:sequence>
+<xs:element name="Running" type="xs:nonNegativeInteger"/>
+<xs:element name="Doffing" type="xs:nonNegativeInteger"/>
+<xs:element name="Idle" type="xs:nonNegativeInteger"/>
+<xs:element name="Stopped" type="xs:nonNegativeInteger"/>
+<xs:element name="Maintenance" type="xs:nonNegativeInteger"/>
+<xs:element name="Error" type="xs:nonNegativeInteger"/>
+<xs:element name="PowerFailure" type="xs:nonNegativeInteger"/>
+<xs:element name="MaterialShortage" type="xs:nonNegativeInteger"/>
+<xs:element name="LotChange" type="xs:nonNegativeInteger"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Production"><xs:sequence>
+<xs:element name="TotalKg" type="NonNegative"/>
+<xs:element name="TheoreticalKg" type="NonNegative"/>
+<xs:element name="GramsPerSpindleShift" type="NonNegative"/>
+<xs:element name="EfficiencyPct" type="Percent"/>
+<xs:element name="UtilisationPct" type="Percent"/>
+<xs:element name="DoffCount" type="xs:nonNegativeInteger"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Stat"><xs:sequence>
+<xs:element name="Min" type="NonNegative"/>
+<xs:element name="Average" type="NonNegative"/>
+<xs:element name="Max" type="NonNegative"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="EndBreaks"><xs:sequence>
+<xs:element name="Total" type="xs:nonNegativeInteger"/>
+<xs:element name="Per1000SpindleHours" type="NonNegative"/>
+<xs:element name="AverageIdleSpindles" type="NonNegative"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Energy"><xs:sequence>
+<xs:element name="TotalKwh" type="NonNegative"/>
+<xs:element name="KwhPerKg" type="NonNegative"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Stop"><xs:sequence>
+<xs:element name="Reason" type="xs:string"/>
+<xs:element name="Count" type="xs:nonNegativeInteger"/>
+<xs:element name="TotalSeconds" type="xs:nonNegativeInteger"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="MachineShift"><xs:sequence>
+<xs:element name="StateSeconds" type="StateSeconds"/>
+<xs:element name="Production" type="Production"/>
+<xs:element name="SpindleRpm" type="Stat"/>
+<xs:element name="MotorTemperatureC" type="Stat"/>
+<xs:element name="EndBreaks" type="EndBreaks"/>
+<xs:element name="Energy" type="Energy"/>
+<xs:element name="Stop" type="Stop" minOccurs="0" maxOccurs="50"/>
+<xs:element name="WarningCount" type="xs:nonNegativeInteger"/>
+<xs:element name="CriticalCount" type="xs:nonNegativeInteger"/>
+</xs:sequence><xs:attribute name="number" type="MachineNumber" use="required"/></xs:complexType>
+  <xs:element name="ShiftReport"><xs:complexType><xs:sequence>
+<xs:element name="MachineShift" type="MachineShift" maxOccurs="500"/>
+</xs:sequence><xs:attribute name="date" type="xs:date" use="required"/><xs:attribute name="shift" type="xs:string" use="required"/><xs:attribute name="start" type="xs:dateTime" use="required"/><xs:attribute name="end" type="xs:dateTime" use="required"/></xs:complexType></xs:element>
+</xs:schema>

@@ -1,0 +1,10 @@
+server:
+  # No Spring Security: listen on this computer only. Change with care.
+  address: 127.0.0.1
+  port: 8080
+
+simulator:
+  # All three can be absolute paths outside the project.
+  xsd-dir: ${SIM_XSD_DIR:./data/xsd}
+  input-dir: ${SIM_INPUT_DIR:./data/input}
+  output-dir: ${SIM_OUTPUT_DIR:./data/output}

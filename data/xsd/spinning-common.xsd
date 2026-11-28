@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <!-- Illustrative schema for simulation only. NOT an official Rieter format. -->
+  <xs:simpleType name="MachineNumber"><xs:restriction base="xs:string"><xs:pattern value="[0-9]{4}"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="MachineState"><xs:restriction base="xs:string"><xs:enumeration value="RUNNING"/><xs:enumeration value="DOFFING"/><xs:enumeration value="IDLE"/><xs:enumeration value="STOPPED"/><xs:enumeration value="MAINTENANCE"/><xs:enumeration value="ERROR"/><xs:enumeration value="POWER_FAILURE"/><xs:enumeration value="MATERIAL_SHORTAGE"/><xs:enumeration value="LOT_CHANGE"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="TwistDirection"><xs:restriction base="xs:string"><xs:enumeration value="Z"/><xs:enumeration value="S"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Severity"><xs:restriction base="xs:string"><xs:enumeration value="INFO"/><xs:enumeration value="WARNING"/><xs:enumeration value="CRITICAL"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Percent"><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="100"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Spindles"><xs:restriction base="xs:integer"><xs:minInclusive value="0"/><xs:maxInclusive value="1824"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="SpindleRpm"><xs:restriction base="xs:integer"><xs:minInclusive value="0"/><xs:maxInclusive value="28000"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="DeliverySpeed"><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:maxInclusive value="40"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="YarnCountNe"><xs:restriction base="xs:decimal"><xs:minInclusive value="4.5"/><xs:maxInclusive value="160"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="Twist"><xs:restriction base="xs:integer"><xs:minInclusive value="200"/><xs:maxInclusive value="3000"/></xs:restriction></xs:simpleType>
+  <xs:simpleType name="NonNegative"><xs:restriction base="xs:decimal"><xs:minInclusive value="0"/></xs:restriction></xs:simpleType>
+</xs:schema>

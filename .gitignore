@@ -1,0 +1,14 @@
+.gradle/
+build/
+data/output/*
+!data/output/.gitkeep
+# Only sample definitions go to Git
+data/xsd/*
+!data/xsd/machine.xsd
+!data/xsd/common-types.xsd
+!data/xsd/spinning-common.xsd
+!data/xsd/spinning-cur.xsd
+!data/xsd/spinning-shf.xsd
+!data/input/machine.properties
+!data/input/spinning-cur.properties
+!data/input/spinning-shf.properties

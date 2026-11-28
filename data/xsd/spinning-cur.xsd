@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <!-- Illustrative schema for simulation only. NOT an official Rieter format. -->
+  <xs:include schemaLocation="spinning-common.xsd"/>
+  <xs:complexType name="Product"><xs:sequence>
+<xs:element name="Material" type="xs:string"/>
+<xs:element name="YarnCountNe" type="YarnCountNe"/>
+<xs:element name="TwistDirection" type="TwistDirection"/>
+<xs:element name="TwistPerMetre" type="Twist"/>
+<xs:element name="TotalDraft" type="NonNegative"/>
+<xs:element name="BreakDraft" type="NonNegative"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Speed"><xs:sequence>
+<xs:element name="SpindleRpm" type="SpindleRpm"/>
+<xs:element name="DeliveryMetresPerMin" type="DeliverySpeed"/>
+<xs:element name="TravellerMetresPerSec" type="NonNegative"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Production"><xs:sequence>
+<xs:element name="IntervalKg" type="NonNegative"/>
+<xs:element name="ShiftKg" type="NonNegative"/>
+<xs:element name="GramsPerSpindleHour" type="NonNegative"/>
+<xs:element name="EfficiencyPct" type="Percent"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="EndBreaks"><xs:sequence>
+<xs:element name="EndsDown" type="Spindles"/>
+<xs:element name="BreaksInInterval" type="xs:nonNegativeInteger"/>
+<xs:element name="BreaksPer1000SpindleHours" type="NonNegative"/>
+<xs:element name="IdleSpindles" type="Spindles"/>
+<xs:element name="SlippingSpindles" type="Spindles"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Doffing"><xs:sequence>
+<xs:element name="DoffNumber" type="xs:nonNegativeInteger"/>
+<xs:element name="CopFillPct" type="Percent"/>
+<xs:element name="LastDoffSeconds" type="xs:nonNegativeInteger"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Energy"><xs:sequence>
+<xs:element name="PowerKw" type="NonNegative"/>
+<xs:element name="ShiftKwh" type="NonNegative"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Condition"><xs:sequence>
+<xs:element name="MotorTemperatureC" type="xs:decimal"/>
+<xs:element name="SuctionPressurePa" type="NonNegative"/>
+<xs:element name="TravellerRunHours" type="NonNegative"/>
+<xs:element name="AmbientTemperatureC" type="xs:decimal"/>
+<xs:element name="HumidityPct" type="Percent"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Alarm"><xs:sequence>
+<xs:element name="Code" type="xs:string"/>
+<xs:element name="Severity" type="Severity"/>
+<xs:element name="Message" type="xs:string"/>
+<xs:element name="RaisedAt" type="xs:dateTime"/>
+</xs:sequence></xs:complexType>
+  <xs:complexType name="Machine"><xs:sequence>
+<xs:element name="State" type="MachineState"/>
+<xs:element name="StopReason" type="xs:string" minOccurs="0"/>
+<xs:element name="SpindleCount" type="Spindles"/>
+<xs:element name="Product" type="Product"/>
+<xs:element name="Speed" type="Speed"/>
+<xs:element name="Production" type="Production"/>
+<xs:element name="EndBreaks" type="EndBreaks"/>
+<xs:element name="Doffing" type="Doffing"/>
+<xs:element name="Energy" type="Energy"/>
+<xs:element name="Condition" type="Condition"/>
+<xs:element name="Alarm" type="Alarm" minOccurs="0" maxOccurs="20"/>
+</xs:sequence><xs:attribute name="number" type="MachineNumber" use="required"/></xs:complexType>
+  <xs:element name="CurrentData"><xs:complexType><xs:sequence>
+<xs:element name="Machine" type="Machine" maxOccurs="500"/>
+</xs:sequence><xs:attribute name="timestamp" type="xs:dateTime" use="required"/></xs:complexType></xs:element>
+</xs:schema>
